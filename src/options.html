@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude Usage Tracker - Settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Claude Usage Tracker</h1>
+    <p class="subtitle">Inline usage bars for Claude.ai</p>
+
+    <section class="card">
+      <label class="field">
+        <span class="field-label">Refresh interval</span>
+        <div class="control">
+          <input type="number" id="refreshSeconds" min="10" max="600" step="5">
+          <span class="unit">seconds</span>
+        </div>
+        <span class="hint">How often to refetch usage. Minimum 10s.</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Warning threshold</span>
+        <div class="control">
+          <input type="number" id="warnThreshold" min="0" max="100" step="1">
+          <span class="unit">%</span>
+        </div>
+        <span class="hint">Bars turn amber at or above this percent.</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Danger threshold</span>
+        <div class="control">
+          <input type="number" id="dangerThreshold" min="0" max="100" step="1">
+          <span class="unit">%</span>
+        </div>
+        <span class="hint">Bars turn red at or above this percent.</span>
+      </label>
+
+      <label class="field checkbox">
+        <input type="checkbox" id="showOpus">
+        <span class="field-label">Show weekly Opus bar</span>
+        <span class="hint">Hide if you're on a plan without Opus access.</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Maintenance</h2>
+      <p class="hint">If the widget picks the wrong organization (e.g. on a team account), clear the cached org and it'll re-detect on the next refresh.</p>
+      <button id="clearOrgBtn" class="btn-secondary">Clear cached organization</button>
+      <span id="clearStatus" class="inline-status"></span>
+    </section>
+
+    <div class="saved" id="saved">Saved</div>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
